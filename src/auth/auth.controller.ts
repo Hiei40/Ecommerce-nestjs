@@ -1,24 +1,16 @@
-
-import { Body, Controller, Post, Res } from "@nestjs/common";
-import express from "express";
-import { AuthenticationService } from "./auth.service";
+import { Controller, Post, Body } from "@nestjs/common";
+import { AuthenticationService, IUser } from "./auth.service";
+import { SignupDTO } from "./dto/auth.dto";
 
 @Controller("auth")
 export class AuthenticationController {
-constructor(
-    private readonly authenticationService: AuthenticationService) 
-    {
+    constructor(
+        private readonly authenticationService: AuthenticationService
+    ) { }
 
-}
-
-@Post("signup")
-signup(@Body() body: any):{message: string, result: number} {
-const userid:number = this.authenticationService.signup(body);
- return {message: "Done", result: userid};
-
-}
-
-
-
-
+    @Post("signup")
+    signup(@Body() body: SignupDTO): { message: string; result: IUser } {
+        const user = this.authenticationService.signup(body);
+        return { message: 'success', result: user };
+    }
 }

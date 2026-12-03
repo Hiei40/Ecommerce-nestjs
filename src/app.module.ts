@@ -6,10 +6,16 @@ import { AuthenticationModule } from './auth/auth.module';
 import { UserModule } from './user/user.module';
 import { CategoryModule } from './category/category.module';
 import { ProductModule } from './product/product.module';
+import { ConfigModule } from '@nestjs/config';
+import { resolve } from 'path';
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
 @Module({
   imports: [
+    ConfigModule.forRoot({
+      envFilePath: resolve("./config/.env.development"),
+      isGlobal: true,
+    }),
     AuthenticationModule,
     UserModule,
     CategoryModule,
