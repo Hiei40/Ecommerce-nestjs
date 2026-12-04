@@ -11,10 +11,14 @@ export interface IUser {
 export class AuthenticationService {
     private users: IUser[] = [];
     constructor() { }
-    signup(data: any): IUser {
+    signup(data: any): IUser[] {
         const id =Date.now()
         const user: IUser = { ...data, id };
-  this.users.push(user);
-        return user;
+        this.users.push(user);
+        return [user];
+    }
+
+    findAll(): IUser[] {
+        return this.users;
     }
 }

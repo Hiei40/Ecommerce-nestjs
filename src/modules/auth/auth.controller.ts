@@ -1,6 +1,7 @@
 import { Controller, Post, Body } from "@nestjs/common";
 import { AuthenticationService, IUser } from "./auth.service";
 import { SignupDTO } from "./dto/auth.dto";
+import { CustomValidationPipe } from "../../common/pipes/signup.custom.pipe";
 
 @Controller("auth")
 export class AuthenticationController {
@@ -9,8 +10,9 @@ export class AuthenticationController {
     ) { }
 
     @Post("signup")
-    signup(@Body() body: SignupDTO): { message: string; result: IUser } {
-        const user = this.authenticationService.signup(body);
-        return { message: 'success', result: user };
+    signup(@Body(new CustomValidationPipe) body: SignupDTO): 
+    { message: string; result: IUser[] } {
+        const user: IUser = this.authenticationService.signup(body);
+        return { message: 'success', result: [user]};
     }
 }
