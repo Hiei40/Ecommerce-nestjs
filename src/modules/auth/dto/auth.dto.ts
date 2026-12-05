@@ -1,5 +1,5 @@
 import { BadRequestException } from "@nestjs/common";
-import { IsEmail, IsNotEmpty, IsString, IsStrongPassword, MaxLength, MinLength, registerDecorator, Validate, ValidateIf, ValidationArguments, ValidationOptions, ValidatorConstraint, ValidatorConstraintInterface } from "class-validator";
+import { IsEmail, IsNotEmpty, isString, IsString, IsStrongPassword, Length, MaxLength, MinLength, registerDecorator, Validate, ValidateIf, ValidationArguments, ValidationOptions, ValidatorConstraint, ValidatorConstraintInterface } from "class-validator";
 import { IsMatched, IsMatchedMethod } from "../../../common/decorators/isMatched.custom.decorator";
 
 
@@ -23,4 +23,11 @@ export class SignupDTO {
   @Validate(IsMatchedMethod, { message: 'Passwords do not identical with confirmation password' })
   @IsMatched<string>(["password"], { message: "password not identical with confirmation password" })
   confirmPassword: string;
+}
+
+
+export class signupQueryDTO {
+  @IsString()
+  @Length(2, 25)
+  flag: string;
 }

@@ -1,8 +1,11 @@
-import { Controller, Post, Body, ValidationPipe } from "@nestjs/common";
+import { Controller, Post, Body, ValidationPipe, Query, UsePipes } from "@nestjs/common";
 import { AuthenticationService, IUser } from "./auth.service";
-import { SignupDTO,  } from "./dto/auth.dto";
-import { CustomValidationPipe } from "../../common/pipes/signup.custom.pipe";
-
+import { SignupDTO, signupQueryDTO,  } from "./dto/auth.dto";
+ 
+// @UsePipes(new ValidationPipe({
+//         whitelist: true,
+//         forbidNonWhitelisted: true,
+//     }))
 @Controller("auth")
 export class AuthenticationController {
     constructor(
@@ -10,16 +13,11 @@ export class AuthenticationController {
     ) { }
 
     @Post("signup")
-    signup(@Body(new ValidationPipe(
-       { 
-          skipMissingProperties:true,
-        //stopAtFirstError: true ,
-        //  whitelist:true,
-        //  forbidUnknownValues:true,
-        // dismissDefaultMessages:true,
-        // disableErrorMessages:true,
-        }
-        )) body: SignupDTO):
+    signup(@Body() body: SignupDTO,
+    
+    @Query() query: signupQueryDTO,
+
+    ):
     { message: string; result: IUser[] } {
         const users:IUser[] = this.authenticationService.signup(body);
         return { message: 'success', result: users};
